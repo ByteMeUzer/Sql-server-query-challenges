@@ -1,8 +1,6 @@
 
 select * from sys.databases order by database_id desc
 
-use Hard_Level_DB
-
 select * from INFORMATION_SCHEMA.COLUMNS
 where COLUMN_NAME like '%allocation_pct%'
 

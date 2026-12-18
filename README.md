@@ -1,4 +1,4 @@
-# 🗄️ SQL Server Query Challenges
+# 🗄️ SQL Challenges
 
 A curated collection of advanced T-SQL solutions built on 5+ years of hands-on experience in database development, query optimization and data analysis with Microsoft SQL Server?
 

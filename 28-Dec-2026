@@ -1,0 +1,54 @@
+use Hard_Level_DB 
+
+select * from sys.databases order by database_id desc
+
+with cte as 
+(
+	select d.dept_name, e.salary,
+	DENSE_RANK() over(partition by d.dept_id order by salary desc) dr
+	from Employees e with(nolock)
+	inner join Departments d with(nolock) on e.dept_id = d.dept_id 
+)
+select * from cte 
+where dr = 2
+order by salary desc
+
+
+
+select fname, lname, project_name, status
+from Employees e with(nolock)
+inner join Employee_Projects ep with(nolock) on e.emp_id = ep.emp_id
+inner join Projects p with(nolock) on ep.project_id = p.project_id
+where p.status not in  ('active')
+
+
+select manager_id, count(emp_id) as total_emp, 
+sum(salary) as total_salary 
+from Employees with(nolock)
+group by manager_id
+having count(emp_id) > 2
+order by total_emp desc
+
+
+with cte as 
+(
+	select 
+	d.dept_name,
+	AVG(salary) over() as com_avg_salary,
+	AVG(salary) over(partition by d.dept_id) as dept_avg_salary
+	from Employees e with(nolock)
+	inner join Departments d with(nolock) on e.dept_id = d.dept_id
+)
+select * from cte
+where com_avg_salary > dept_avg_salary
+group by dept_name, com_avg_salary, dept_avg_salary
+
+
+select
+    e.fname as employee_name,
+    m.fname as manager_name,
+    year(e.hire_date) as hire_year
+from employees e
+join employees m
+    on e.manager_id = m.emp_id
+where year(e.hire_date) = year(m.hire_date);
